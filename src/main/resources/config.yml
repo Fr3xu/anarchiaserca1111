@@ -1,12 +1,19 @@
 # ===== KiwiHub =====
 
-# Tytuł scoreboardu (kolory przez &)
-tytul: "&a&lKIWIHUB.PL"
+# Tytuł scoreboardu: KIWI białe, HUB.PL zielone
+tytul: "&f&lKIWI&a&lHUB.PL"
 
-# Ikona przed każdą linią scoreboardu.
-# Minecraft nie wyświetla emoji kiwi 🥝 - żeby mieć prawdziwe kiwi,
-# potrzebny jest resource pack z własnym znakiem (zobacz README).
-ikona: "❖"
+# Ikony przed liniami (puste "" = bez ikony).
+# Minecraft nie ma własnych pikselowych ikon jak na zrzucie - to robi resource pack
+# z własnym fontem. Wtedy wpisz tu jego znaki (np. "\uE000"). Domyślnie zwykłe symbole.
+ikony:
+  gracz: "✎"
+  klan: "⚑"
+  serca: "❤"
+  czas: "⌚"
+  pieniadze: "$"
+  zabojstwa: "⚔"
+  smierci: "☠"
 
 # Symbol waluty
 waluta: "$"

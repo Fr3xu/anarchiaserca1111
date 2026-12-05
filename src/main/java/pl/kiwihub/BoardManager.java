@@ -106,31 +106,33 @@ public class BoardManager {
     // ---------------------------------------------------------------- treść
 
     private String[] buildLines(Player p, PlayerData d, Clan clan) {
-        String icon = plugin.getConfig().getString("ikona", "❖");
         String currency = plugin.getConfig().getString("waluta", "$");
 
         String[] l = new String[LINES];
         l[0] = "";
-        l[1] = line(icon, "&e", "Gracz", p.getName());
-        l[2] = line(icon, "&b", "Klan", clan == null ? "brak" : clan.tag);
-        l[3] = line(icon, "&c", "Serca", hearts(p));
-        l[4] = line(icon, "&d", "Czas gry", formatTime(d.playSeconds));
-        l[5] = line(icon, "&a", "Pieniądze", formatMoney(d.money) + currency);
-        l[6] = line(icon, "&6", "Zabójstwa", String.valueOf(d.kills));
-        l[7] = line(icon, "&9", "Śmierci", String.valueOf(d.deaths));
+        l[1] = line("gracz", "&b", "Gracz", "&b", p.getName());
+        l[2] = line("klan", "&6", "Klan", "&6", clan == null ? "brak" : clan.tag);
+        l[3] = line("serca", "&c", "Serca", "&c", hearts(p));
+        l[4] = line("czas", "&e", "Czas gry", "&e", formatTime(d.playSeconds));
+        l[5] = line("pieniadze", "&a", "Stan konta", "&a", formatMoney(d.money) + currency);
+        l[6] = line("zabojstwa", "&c", "Zabójstwa", "&c", String.valueOf(d.kills));
+        l[7] = line("smierci", "&7", "Śmierci", "&7", String.valueOf(d.deaths));
         l[8] = "";
         return l;
     }
 
-    private String line(String icon, String color, String label, String value) {
-        return color + icon + " &l" + label + ": &r" + color + value;
+    /** Ikona w kolorze linii, biały napis, wartość w kolorze linii. */
+    private String line(String iconKey, String iconColor, String label, String valueColor, String value) {
+        String icon = plugin.getConfig().getString("ikony." + iconKey, "");
+        String prefix = icon.isEmpty() ? "" : iconColor + icon + " ";
+        return prefix + "&f" + label + ": " + valueColor + value;
     }
 
     private String hearts(Player p) {
         AttributeInstance max = p.getAttribute(Attribute.MAX_HEALTH);
         double hearts = (max == null ? 20.0 : max.getValue()) / 2.0;
-        if (hearts == Math.floor(hearts)) return (int) hearts + "❤";
-        return String.format(Locale.US, "%.1f", hearts) + "❤";
+        if (hearts == Math.floor(hearts)) return String.valueOf((int) hearts);
+        return String.format(Locale.US, "%.1f", hearts);
     }
 
     private String formatTime(long seconds) {
@@ -143,7 +145,7 @@ public class BoardManager {
     }
 
     private String formatMoney(double money) {
-        return String.format(Locale.US, "%,.0f", money).replace(',', ' ');
+        return String.format(Locale.US, "%.0f", money);
     }
 
     private String entry(int i) {
