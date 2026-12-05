@@ -1,25 +1,27 @@
+# ===== KiwiHub =====
+
 # Tytuł scoreboardu (kolory przez &)
-tytul: "&6&lKIWIHUB.PL"
+tytul: "&a&lKIWIHUB.PL"
 
-# Co ile ticków odświeżać (20 ticków = 1 sekunda)
-odswiezanie-ticki: 20
+# Ikona przed każdą linią scoreboardu.
+# Minecraft nie wyświetla emoji kiwi 🥝 - żeby mieć prawdziwe kiwi,
+# potrzebny jest resource pack z własnym znakiem (zobacz README).
+ikona: "❖"
 
-# Placeholder z PlaceholderAPI zwracający nazwę klanu gracza.
-# Zmień na placeholder swojego pluginu klanowego, np.:
-#   SimpleClans:  %simpleclans_clan_name%
-#   FactionsUUID: %factionsuuid_faction_name%
-klan-placeholder: "%simpleclans_clan_name%"
-brak-klanu: "Brak"
+# Symbol waluty
+waluta: "$"
 
-# Linie (maks. 15). Dostępne zmienne:
-# {gracz} {klan} {serca} {czas} {pieniadze} {zabojstwa} {smierci}
-linie:
-  - ""
-  - "&bGracz: {gracz}"
-  - "&dKlan: {klan}"
-  - "&cSerca: {serca}"
-  - "&eCzas gry: {czas}"
-  - "&aPieniądze: {pieniadze}"
-  - "&6Zabójstwa: {zabojstwa}"
-  - "&7Śmierci: {smierci}"
-  - ""
+# Co ile ticków odświeżać scoreboard (20 ticków = 1 sekunda)
+odswiezanie-ticks: 20
+
+# Co ile minut zapisywać dane na dysk
+autozapis-minuty: 5
+
+# Ile pieniędzy dostaje gracz za zabicie innego gracza
+nagroda-za-zabojstwo: 100
+
+klan:
+  max-czlonkow: 10
+  tag-min: 2
+  tag-max: 5
+  zaproszenie-sekundy: 60
