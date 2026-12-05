@@ -1,18 +1,8 @@
-name: KiwiHubSzafka
+name: KiwiHubKlany
 version: 1.0
-main: pl.kiwihub.szafka.KiwiHubSzafka
+main: pl.kiwihub.klany.KiwiHubKlany
 api-version: '1.21'
-softdepend: [Vault, AnarchiaSerca, KiwiHubKlany]
 commands:
-  szafka:
-    description: Szafka z kostiumami, petami i papugą
-    usage: /szafka
-  kostium:
-    description: Panel kostiumów (tylko OP)
-    usage: /kostium panel | /kostium daj <id> <dni>
-  pet:
-    description: Panel petów (tylko OP)
-    usage: /pet panel | /pet daj <id> <dni>
-  papuga:
-    description: Edycja efektów papugi (tylko OP)
-    usage: /papuga gui
+  klan:
+    description: Zarządzanie klanem
+    usage: /klan <stwórz|zaproś|dołącz|info|zastępca|usuń|pvp|opuść|wyrzuć>
