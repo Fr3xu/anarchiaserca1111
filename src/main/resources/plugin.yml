@@ -1,0 +1,12 @@
+name: AnarchiaSerca
+version: 1.0
+main: pl.anarchia.serca.AnarchiaSerca
+api-version: '1.21'
+commands:
+  anarchiczne:
+    description: Daje anarchiczne serca (tylko OP)
+    usage: /anarchiczne serca [ilość] [gracz]
+    aliases: [anarchiczneserca]
+  wyplac:
+    description: Wypłaca serca do itemów
+    usage: /wyplac serca [ilość]
