@@ -1,0 +1,25 @@
+# Tytuł scoreboardu (kolory przez &)
+tytul: "&6&lKIWIHUB.PL"
+
+# Co ile ticków odświeżać (20 ticków = 1 sekunda)
+odswiezanie-ticki: 20
+
+# Placeholder z PlaceholderAPI zwracający nazwę klanu gracza.
+# Zmień na placeholder swojego pluginu klanowego, np.:
+#   SimpleClans:  %simpleclans_clan_name%
+#   FactionsUUID: %factionsuuid_faction_name%
+klan-placeholder: "%simpleclans_clan_name%"
+brak-klanu: "Brak"
+
+# Linie (maks. 15). Dostępne zmienne:
+# {gracz} {klan} {serca} {czas} {pieniadze} {zabojstwa} {smierci}
+linie:
+  - ""
+  - "&bGracz: {gracz}"
+  - "&dKlan: {klan}"
+  - "&cSerca: {serca}"
+  - "&eCzas gry: {czas}"
+  - "&aPieniądze: {pieniadze}"
+  - "&6Zabójstwa: {zabojstwa}"
+  - "&7Śmierci: {smierci}"
+  - ""

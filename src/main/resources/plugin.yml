@@ -1,12 +1,12 @@
-name: AnarchiaSerca
+name: KiwiHubScoreboard
 version: 1.0
-main: pl.anarchia.serca.AnarchiaSerca
+main: pl.kiwihub.scoreboard.KiwiHubScoreboard
 api-version: '1.21'
+softdepend: [Vault, PlaceholderAPI, AnarchiaSerca, KiwiHubKlany]
 commands:
-  anarchiczne:
-    description: Daje anarchiczne serca (tylko OP)
-    usage: /anarchiczne serca [ilość] [gracz]
-    aliases: [anarchiczneserca]
-  wyplac:
-    description: Wypłaca serca do itemów
-    usage: /wyplac serca [ilość]
+  kiwihub:
+    description: Przeładowuje konfigurację scoreboardu
+    usage: /kiwihub reload
+permissions:
+  kiwihub.reload:
+    default: op
