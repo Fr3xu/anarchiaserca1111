@@ -87,6 +87,17 @@ public class KiwiCommand implements CommandExecutor, TabCompleter {
 
         Msg.send(sender, "&7Gracz &a" + d.name + " &7ma teraz &a" + (long) d.money + plugin.getConfig().getString("waluta", "$") + "&7.");
         Player online = Bukkit.getPlayer(d.uuid);
+        if (online != null && !online.equals(sender)) {
+            Msg.send(online, "&7Twój stan konta wynosi teraz &a" + (long) d.money + plugin.getConfig().getString("waluta", "$") + "&7.");
+        }
+
+        // od razu odśwież otwarte okna /staty (bez czekania na 30 s)
+        for (Player viewer : Bukkit.getOnlinePlayers()) {
+            if (viewer.getOpenInventory().getTopInventory().getHolder(false) instanceof StatsGui gui) {
+                gui.fill();
+            }
+        }
+        plugin.data().save();
     }
 
     @Override
@@ -98,9 +109,8 @@ public class KiwiCommand implements CommandExecutor, TabCompleter {
         } else if (args.length == 2 && args[0].equalsIgnoreCase("pieniadze")) {
             StringUtil.copyPartialMatches(args[1], List.of("dodaj", "zabierz", "ustaw"), out);
         } else if (args.length == 3 && args[0].equalsIgnoreCase("pieniadze")) {
-            List<String> names = new ArrayList<>();
-            for (Player p : Bukkit.getOnlinePlayers()) names.add(p.getName());
-            StringUtil.copyPartialMatches(args[2], names, out);
+            StringUtil.copyPartialMatches(args[2], plugin.data().allNames(), out);
+            java.util.Collections.sort(out, String.CASE_INSENSITIVE_ORDER);
         }
         return out;
     }

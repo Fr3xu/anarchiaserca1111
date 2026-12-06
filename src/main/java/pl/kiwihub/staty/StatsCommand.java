@@ -45,9 +45,9 @@ public class StatsCommand implements CommandExecutor, TabCompleter {
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
         List<String> out = new ArrayList<>();
         if (args.length == 1) {
-            List<String> names = new ArrayList<>();
-            for (Player online : plugin.getServer().getOnlinePlayers()) names.add(online.getName());
-            StringUtil.copyPartialMatches(args[0], names, out);
+            // wszyscy znani gracze, także offline
+            StringUtil.copyPartialMatches(args[0], plugin.data().allNames(), out);
+            java.util.Collections.sort(out, String.CASE_INSENSITIVE_ORDER);
         }
         return out;
     }

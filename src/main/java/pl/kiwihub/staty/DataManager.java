@@ -5,7 +5,9 @@ import org.bukkit.configuration.file.YamlConfiguration;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.logging.Level;
@@ -79,6 +81,13 @@ public class DataManager {
         PlayerData d = players.computeIfAbsent(id, k -> new PlayerData(k, name));
         d.name = name;
         return d;
+    }
+
+    /** Nicki wszystkich znanych graczy (także tych, którzy są offline). */
+    public List<String> allNames() {
+        List<String> names = new ArrayList<>();
+        for (PlayerData d : players.values()) names.add(d.name);
+        return names;
     }
 
     public PlayerData playerOrNull(UUID id) {
