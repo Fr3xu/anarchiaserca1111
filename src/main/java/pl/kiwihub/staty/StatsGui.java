@@ -39,7 +39,7 @@ public class StatsGui implements InventoryHolder {
         if (d == null) return;
         String currency = plugin.getConfig().getString("waluta", "$");
 
-        inv.setItem(10, item(Material.EMERALD, "Stan konta", "&a", compact(d.money) + currency, true, false));
+        inv.setItem(10, item(Material.EMERALD, "Stan konta", "&a", compact(plugin.money().get(d.name)) + currency, true, false));
         inv.setItem(11, item(Material.DIAMOND_SWORD, "Zabójstw", "&c", String.valueOf(d.kills), false, false));
         inv.setItem(12, item(Material.SKELETON_SKULL, "Śmierci", "&c", String.valueOf(d.deaths), true, false));
         inv.setItem(13, item(Material.CLOCK, "Czas gry", "&b", formatTime(d.playSeconds), true, false));

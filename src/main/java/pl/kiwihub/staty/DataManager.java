@@ -38,7 +38,6 @@ public class DataManager {
                 PlayerData d = new PlayerData(id, s.getString("nick", "?"));
                 d.kills = s.getInt("zabojstwa");
                 d.deaths = s.getInt("smierci");
-                d.money = s.getDouble("pieniadze");
                 d.playSeconds = s.getLong("czas");
                 d.stone = s.getLong("kamien");
                 d.ores = s.getLong("rudy");
@@ -60,7 +59,6 @@ public class DataManager {
             y.set(base + ".nick", d.name);
             y.set(base + ".zabojstwa", d.kills);
             y.set(base + ".smierci", d.deaths);
-            y.set(base + ".pieniadze", d.money);
             y.set(base + ".czas", d.playSeconds);
             y.set(base + ".kamien", d.stone);
             y.set(base + ".rudy", d.ores);

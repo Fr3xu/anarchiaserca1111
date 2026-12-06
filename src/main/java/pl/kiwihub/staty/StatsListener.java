@@ -38,7 +38,7 @@ public class StatsListener implements Listener {
         if (killer != null && !killer.equals(victim)) {
             PlayerData kd = plugin.data().player(killer.getUniqueId(), killer.getName());
             kd.kills++;
-            kd.money += plugin.getConfig().getDouble("nagroda-za-zabojstwo", 100);
+            plugin.money().add(killer.getName(), Math.round(plugin.getConfig().getDouble("nagroda-za-zabojstwo", 100)));
         }
     }
 

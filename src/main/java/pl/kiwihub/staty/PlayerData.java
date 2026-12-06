@@ -8,7 +8,6 @@ public class PlayerData {
     public String name;
     public int kills;
     public int deaths;
-    public double money;
     /** Czas gry na serwerze w sekundach. */
     public long playSeconds;
     /** Statystyki do GUI /staty */

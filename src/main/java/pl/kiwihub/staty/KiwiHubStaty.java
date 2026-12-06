@@ -9,6 +9,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 public class KiwiHubStaty extends JavaPlugin {
 
     private DataManager data;
+    private Money money;
 
     @Override
     public void onEnable() {
@@ -16,6 +17,8 @@ public class KiwiHubStaty extends JavaPlugin {
 
         data = new DataManager(this);
         data.load();
+        money = new Money(this);
+        money.get("-"); // tworzy cel scoreboardu jeśli go nie ma
 
         getServer().getPluginManager().registerEvents(new StatsListener(this), this);
 
@@ -66,5 +69,9 @@ public class KiwiHubStaty extends JavaPlugin {
 
     public DataManager data() {
         return data;
+    }
+
+    public Money money() {
+        return money;
     }
 }

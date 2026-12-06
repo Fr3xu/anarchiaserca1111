@@ -9,6 +9,11 @@ statystyki-odswiezanie-sekundy: 30
 # Co ile minut zapisywać dane na dysk
 autozapis-minuty: 5
 
+# Nazwa celu (objective) na głównym scoreboardzie, z którego plugin czyta pieniądze.
+# Jeśli taki cel nie istnieje, plugin utworzy go przy starcie.
+# Możesz też zmieniać wynik zwykłą komendą: /scoreboard players set <nick> pieniadze 500
+scoreboard-cel: "pieniadze"
+
 # Symbol waluty
 waluta: "$"
 

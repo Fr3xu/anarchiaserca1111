@@ -63,9 +63,9 @@ public class KiwiCommand implements CommandExecutor, TabCompleter {
             Msg.send(sender, "&cNie znam gracza &f" + args[2] + "&c.");
             return;
         }
-        double amount;
+        long amount;
         try {
-            amount = Double.parseDouble(args[3].replace(',', '.'));
+            amount = Math.round(Double.parseDouble(args[3].replace(',', '.')));
         } catch (NumberFormatException ex) {
             Msg.send(sender, "&cNieprawidłowa kwota.");
             return;
@@ -76,19 +76,19 @@ public class KiwiCommand implements CommandExecutor, TabCompleter {
         }
 
         switch (args[1].toLowerCase(Locale.ROOT)) {
-            case "dodaj" -> d.money += amount;
-            case "zabierz" -> d.money = Math.max(0, d.money - amount);
-            case "ustaw" -> d.money = amount;
+            case "dodaj" -> plugin.money().add(d.name, amount);
+            case "zabierz" -> plugin.money().take(d.name, amount);
+            case "ustaw" -> plugin.money().set(d.name, amount);
             default -> {
                 usage(sender);
                 return;
             }
         }
 
-        Msg.send(sender, "&7Gracz &a" + d.name + " &7ma teraz &a" + (long) d.money + plugin.getConfig().getString("waluta", "$") + "&7.");
+        Msg.send(sender, "&7Gracz &a" + d.name + " &7ma teraz &a" + plugin.money().get(d.name) + plugin.getConfig().getString("waluta", "$") + "&7.");
         Player online = Bukkit.getPlayer(d.uuid);
         if (online != null && !online.equals(sender)) {
-            Msg.send(online, "&7Twój stan konta wynosi teraz &a" + (long) d.money + plugin.getConfig().getString("waluta", "$") + "&7.");
+            Msg.send(online, "&7Twój stan konta wynosi teraz &a" + plugin.money().get(d.name) + plugin.getConfig().getString("waluta", "$") + "&7.");
         }
 
         // od razu odśwież otwarte okna /staty (bez czekania na 30 s)
