@@ -31,7 +31,8 @@ import java.util.Map;
 public class AnarchiaSerca extends JavaPlugin implements Listener, TabExecutor {
 
     // ====== USTAWIENIA ======
-    private static final int MIN_HEARTS = 10;        // startowa/minimalna ilość serc
+    private static final int START_HEARTS = 30;      // ile serc ma nowy gracz po wejściu na serwer
+    private static final int MIN_HEARTS = 10;        // minimalna ilość serc (niżej nie spadnie po śmierci)
     private static final int NORMAL_MAX = 30;        // limit zwykłych serc
     private static final int ANARCHIC_MAX = 40;      // limit z anarchicznymi
     private static final int MAX_WITHDRAW = 10;      // ile serc łącznie można wypłacić (zmień na 20 jeśli chcesz)
@@ -53,7 +54,7 @@ public class AnarchiaSerca extends JavaPlugin implements Listener, TabExecutor {
 
     // ====== DANE GRACZA ======
     private int getHearts(Player p) {
-        return p.getPersistentDataContainer().getOrDefault(heartsKey, PersistentDataType.INTEGER, MIN_HEARTS);
+        return p.getPersistentDataContainer().getOrDefault(heartsKey, PersistentDataType.INTEGER, START_HEARTS);
     }
 
     private void setHearts(Player p, int hearts) {

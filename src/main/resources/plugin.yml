@@ -1,21 +1,14 @@
-name: KiwiHubStaty
+name: AnarchiaSerca
 version: 1.0.0
-main: pl.kiwihub.staty.KiwiHubStaty
+main: pl.anarchia.serca.AnarchiaSerca
 api-version: '1.21'
 author: KiwiHub.pl
-description: kiwihub.pl staty
+description: kiwihub.pl serca
 
 commands:
-  staty:
-    description: Statystyki gracza
-    usage: /staty [gracz]
-    aliases: [statystyki, stats]
-  kiwi:
-    description: Komendy administracyjne kiwihub.pl staty
-    usage: /kiwi <reload|pieniadze>
-    permission: kiwihub.staty.admin
-
-permissions:
-  kiwihub.staty.admin:
-    description: Dostęp do /kiwi
-    default: op
+  anarchiczne:
+    description: Dawanie serc (op)
+    usage: /anarchiczne <serca|zwykle> [ilosc] [gracz]
+  wyplac:
+    description: Wyplacanie serc
+    usage: /wyplac serca [ilosc]
