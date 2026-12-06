@@ -1,21 +1,21 @@
-name: KiwiHub
+name: KiwiHubStaty
 version: 1.0.0
-main: pl.kiwihub.KiwiHub
+main: pl.kiwihub.staty.KiwiHubStaty
 api-version: '1.21'
 author: KiwiHub.pl
-description: Scoreboard i klany dla KIWIHUB.PL
+description: kiwihub.pl staty
 
 commands:
-  klan:
-    description: Komendy klanu
-    usage: /klan <stwórz|zaproś|dołącz|info|zastępca|usuń|pvp|opuść|wyrzuć>
-    aliases: [klany, clan]
+  staty:
+    description: Statystyki gracza
+    usage: /staty [gracz]
+    aliases: [statystyki, stats]
   kiwi:
-    description: Komendy administracyjne KiwiHub
+    description: Komendy administracyjne kiwihub.pl staty
     usage: /kiwi <reload|pieniadze>
-    permission: kiwihub.admin
+    permission: kiwihub.staty.admin
 
 permissions:
-  kiwihub.admin:
+  kiwihub.staty.admin:
     description: Dostęp do /kiwi
     default: op

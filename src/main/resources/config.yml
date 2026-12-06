@@ -1,34 +1,16 @@
-# ===== KiwiHub =====
+# ===== kiwihub.pl staty =====
 
-# Tytuł scoreboardu: KIWI białe, HUB.PL zielone
-tytul: "&f&lKIWI&a&lHUB.PL"
+# Tytuł okna /staty. Możesz dodać {gracz}, np. "&fkiwi&ahub.pl &7staty &8- &f{gracz}"
+statystyki-tytul: "&fkiwi&ahub.pl &7staty"
 
-# Ikony przed liniami (puste "" = bez ikony).
-# Minecraft nie ma własnych pikselowych ikon jak na zrzucie - to robi resource pack
-# z własnym fontem. Wtedy wpisz tu jego znaki (np. "\uE000"). Domyślnie zwykłe symbole.
-ikony:
-  gracz: "✎"
-  klan: "⚑"
-  serca: "❤"
-  czas: "⌚"
-  pieniadze: "$"
-  zabojstwa: "⚔"
-  smierci: "☠"
-
-# Symbol waluty
-waluta: "$"
-
-# Co ile ticków odświeżać scoreboard (20 ticków = 1 sekunda)
-odswiezanie-ticks: 20
+# Co ile sekund odświeżać otwarte okno /staty
+statystyki-odswiezanie-sekundy: 30
 
 # Co ile minut zapisywać dane na dysk
 autozapis-minuty: 5
 
+# Symbol waluty
+waluta: "$"
+
 # Ile pieniędzy dostaje gracz za zabicie innego gracza
 nagroda-za-zabojstwo: 100
-
-klan:
-  max-czlonkow: 10
-  tag-min: 2
-  tag-max: 5
-  zaproszenie-sekundy: 60

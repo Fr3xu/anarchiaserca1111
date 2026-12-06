@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>pl.kiwihub</groupId>
-    <artifactId>KiwiHub</artifactId>
+    <artifactId>kiwihub-staty</artifactId>
     <version>1.0.0</version>
     <packaging>jar</packaging>
 
@@ -30,7 +30,7 @@
     </dependencies>
 
     <build>
-        <finalName>KiwiHub</finalName>
+        <finalName>kiwihub.pl staty</finalName>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
